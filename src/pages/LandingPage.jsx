@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -18,6 +18,8 @@ import {
   Target,
   Users,
   X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 // Data dummy program / kelas Bahasa Inggris.
@@ -140,10 +142,54 @@ const navLinks = [
   { label: 'Kontak', href: '#kontak' },
 ];
 
+const bannerSlides = [
+  {
+    id: 1,
+    title: 'Temukan Kelas Bahasa Inggris Terbaik',
+    description: 'Sistem SAW membantu menempatkanmu di kelas yang tepat sesuai kemampuan.',
+    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    icon: '🎯',
+  },
+  {
+    id: 2,
+    title: 'Belajar Bersama Pengajar Bersertifikat',
+    description: 'Instruktur profesional dengan sertifikat TEFL dan pengalaman lebih dari 8 tahun.',
+    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+    icon: '👨‍🏫',
+  },
+  {
+    id: 3,
+    title: 'Dapatkan Sertifikat Resmi',
+    description: 'Sertifikat terverifikasi setelah menyelesaikan setiap program pembelajaran.',
+    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+    icon: '🏆',
+  },
+  {
+    id: 4,
+    title: 'Jadwal Fleksibel Sesuai Kebutuhanmu',
+    description: 'Pilih kelas online atau offline dengan jadwal yang dapat disesuaikan.',
+    gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+    icon: '⏰',
+  },
+];
+
 function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  // Auto-play slider
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const goToSlide = (index) => setCurrentSlide(index);
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + bannerSlides.length) % bannerSlides.length);
 
   return (
     <div className="landing-page">
@@ -190,6 +236,58 @@ function LandingPage() {
       </header>
 
       <main>
+        {/* ===== Banner Slider ===== */}
+        <section className="landing-banner-slider" aria-label="Banner promosi">
+          <div className="slider-track">
+            {bannerSlides.map((slide, index) => (
+              <div
+                key={slide.id}
+                className={`slider-slide ${index === currentSlide ? 'active' : ''}`}
+                style={{ background: slide.gradient }}
+              >
+                <div className="slider-content">
+                  <div className="slider-icon">{slide.icon}</div>
+                  <h2>{slide.title}</h2>
+                  <p className="muted-text">{slide.description}</p>
+                  <Link to="/login" className="primary-button landing-cta-button">Mulai Sekarang</Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Navigation Buttons */}
+          <button
+            type="button"
+            className="slider-nav-btn slider-nav-prev"
+            onClick={prevSlide}
+            aria-label="Slide sebelumnya"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <button
+            type="button"
+            className="slider-nav-btn slider-nav-next"
+            onClick={nextSlide}
+            aria-label="Slide berikutnya"
+          >
+            <ChevronRight size={24} />
+          </button>
+
+          {/* Dots Indicator */}
+          <div className="slider-dots">
+            {bannerSlides.map((slide, index) => (
+              <button
+                key={slide.id}
+                type="button"
+                className={`slider-dot ${index === currentSlide ? 'active' : ''}`}
+                onClick={() => goToSlide(index)}
+                aria-label={`Ke slide ${index + 1}`}
+                aria-current={index === currentSlide}
+              />
+            ))}
+          </div>
+        </section>
+
         {/* ===== Hero ===== */}
         <section id="beranda" className="landing-hero">
           <div className="landing-hero-inner">
