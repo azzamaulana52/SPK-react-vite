@@ -145,31 +145,39 @@ const navLinks = [
 const bannerSlides = [
   {
     id: 1,
-    title: 'Temukan Kelas Bahasa Inggris Terbaik',
-    description: 'Sistem SAW membantu menempatkanmu di kelas yang tepat sesuai kemampuan.',
-    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    icon: '🎯',
+    mainTitle: 'KURSUS',
+    highlightTitle: 'BAHASA INGGRIS',
+    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
+    subtitle: 'Metode Seru • Kelas Interaktif • Untuk Semua Usia',
+    buttonText: 'Daftar Sekarang!',
+    bgColor: '#0F3B6B',
   },
   {
     id: 2,
-    title: 'Belajar Bersama Pengajar Bersertifikat',
-    description: 'Instruktur profesional dengan sertifikat TEFL dan pengalaman lebih dari 8 tahun.',
-    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-    icon: '👨‍🏫',
+    mainTitle: 'KURSUS',
+    highlightTitle: 'BAHASA INGGRIS',
+    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
+    subtitle: 'Native Speaker • Materi Praktis • Sertifikat Resmi',
+    buttonText: 'Daftar Sekarang!',
+    bgColor: '#0F3B6B',
   },
   {
     id: 3,
-    title: 'Dapatkan Sertifikat Resmi',
-    description: 'Sertifikat terverifikasi setelah menyelesaikan setiap program pembelajaran.',
-    gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-    icon: '🏆',
+    mainTitle: 'KURSUS',
+    highlightTitle: 'BAHASA INGGRIS',
+    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
+    subtitle: 'Sistem SAW • Penempatan Akurat • Hasil Terbukti',
+    buttonText: 'Daftar Sekarang!',
+    bgColor: '#0F3B6B',
   },
   {
     id: 4,
-    title: 'Jadwal Fleksibel Sesuai Kebutuhanmu',
-    description: 'Pilih kelas online atau offline dengan jadwal yang dapat disesuaikan.',
-    gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-    icon: '⏰',
+    mainTitle: 'KURSUS',
+    highlightTitle: 'BAHASA INGGRIS',
+    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
+    subtitle: 'Fleksibel • Terjangkau • Bersertifikat Internasional',
+    buttonText: 'Daftar Sekarang!',
+    bgColor: '#0F3B6B',
   },
 ];
 
@@ -243,13 +251,29 @@ function LandingPage() {
               <div
                 key={slide.id}
                 className={`slider-slide ${index === currentSlide ? 'active' : ''}`}
-                style={{ background: slide.gradient }}
+                style={{ backgroundColor: slide.bgColor }}
               >
+                <div className="slider-background-shape slider-shape-1" />
+                <div className="slider-background-shape slider-shape-2" />
+                
                 <div className="slider-content">
-                  <div className="slider-icon">{slide.icon}</div>
-                  <h2>{slide.title}</h2>
-                  <p className="muted-text">{slide.description}</p>
-                  <Link to="/login" className="primary-button landing-cta-button">Mulai Sekarang</Link>
+                  <div className="slider-text-section">
+                    <p className="slider-main-title">{slide.mainTitle}</p>
+                    <h2 className="slider-highlight-title">{slide.highlightTitle}</h2>
+                    <p className="slider-description">{slide.description}</p>
+                    <p className="slider-subtitle">{slide.subtitle}</p>
+                    <Link to="/login" className="slider-cta-button">{slide.buttonText}</Link>
+                  </div>
+                  
+                  <div className="slider-illustration">
+                    <div className="slider-illustration-placeholder">
+                      <div className="illustration-element element-1">👥</div>
+                      <div className="illustration-element element-2">🌍</div>
+                      <div className="illustration-element element-3">📖</div>
+                      <div className="illustration-element element-4">🗣️</div>
+                      <div className="illustration-element element-5">😊</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             ))}
