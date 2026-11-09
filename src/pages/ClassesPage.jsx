@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 
 const initialClasses = [
-  { id: 'K-01', name: 'Beginner A', capacity: 25, placement: 'Level 1-39', description: 'Kelas pemula untuk siswa yang baru mulai.' },
-  { id: 'K-02', name: 'Elementary B', capacity: 22, placement: 'Level 40-59', description: 'Kelas dasar untuk penguatan kosakata dan struktur.' },
-  { id: 'K-03', name: 'Intermediate', capacity: 20, placement: 'Level 60-79', description: 'Kelas menengah untuk komunikasi aktif.' },
+  { id: 'K-01', name: 'Kelas Pemula', capacity: 15, placement: 'Nilai rata-rata < 40', description: 'Kelas untuk siswa yang baru mulai belajar Bahasa Inggris dari nol. Harga: Rp 50.000/bulan.' },
+  { id: 'K-02', name: 'Kelas Menengah', capacity: 15, placement: 'Nilai rata-rata 40–69', description: 'Kelas untuk siswa yang sudah mengenal dasar dan ingin berkomunikasi lebih lancar. Harga: Rp 60.000/bulan.' },
+  { id: 'K-03', name: 'Kelas Lanjut', capacity: 15, placement: 'Nilai rata-rata ≥ 70', description: 'Kelas untuk siswa yang ingin menguasai Bahasa Inggris di level profesional dan akademik. Harga: Rp 60.000/bulan.' },
 ];
 
 const defaultForm = {

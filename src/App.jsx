@@ -12,6 +12,7 @@ import SawPage from './pages/SawPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import ReportsPage from './pages/ReportsPage';
 import ProfilePage from './pages/ProfilePage';
+import PlacementTestPage from './pages/PlacementTestPage';
 import { initialDemoCriteria, initialDemoScores, initialDemoStudents } from './lib/demoData';
 
 const DEMO_USER = {
@@ -62,6 +63,7 @@ function App() {
       return (
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/tes-penempatan" element={<PlacementTestPage />} />
           <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

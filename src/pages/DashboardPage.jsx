@@ -1,29 +1,30 @@
 import StatCard from '../components/StatCard';
 
+// Data demo — data demonstrasi, bukan data produksi
 const stats = [
-  { title: 'Total Siswa', value: '248', hint: '+12 dari bulan lalu', tone: 'blue' },
-  { title: 'Kelas Aktif', value: '6', hint: '2 kelas baru dibuka', tone: 'navy' },
-  { title: 'Sudah Tes', value: '182', hint: '73% siswa lengkap', tone: 'yellow' },
-  { title: 'Rekomendasi', value: '24', hint: 'Perlu review petugas', tone: 'green' }
+  { title: 'Total Siswa', value: '40', hint: 'Siswa terdaftar aktif', tone: 'blue' },
+  { title: 'Kelas Aktif', value: '3', hint: 'Pemula, Menengah, Lanjut', tone: 'navy' },
+  { title: 'Sudah Tes', value: '28', hint: '70% siswa lengkap', tone: 'yellow' },
+  { title: 'Rekomendasi', value: '12', hint: 'Perlu review petugas', tone: 'green' },
 ];
 
 const activities = [
   { type: 'success', title: 'Nilai tes disimpan', meta: 'Rina Fadila · 09:20' },
   { type: 'info', title: 'Bobot kriteria diperbarui', meta: 'Grammar, Vocabulary · 08:45' },
-  { type: 'warning', title: 'Review rekomendasi kelas', meta: '3 item menunggu review' }
+  { type: 'warning', title: 'Review rekomendasi kelas', meta: '3 item menunggu review' },
 ];
 
 const pipeline = [
   { label: 'Data siswa', value: 92, tone: 'blue' },
-  { label: 'Kriteria & bobot', value: 78, tone: 'navy' },
-  { label: 'Nilai tes', value: 67, tone: 'green' },
-  { label: 'Rekomendasi', value: 54, tone: 'warning' }
+  { label: 'Kriteria & bobot', value: 100, tone: 'navy' },
+  { label: 'Nilai tes', value: 70, tone: 'green' },
+  { label: 'Rekomendasi', value: 30, tone: 'warning' },
 ];
 
 const classes = [
-  { name: 'Beginner A', total: 26, capacity: 30, status: 'Siap' },
-  { name: 'Elementary B', total: 22, capacity: 25, status: 'Penuh 88%' },
-  { name: 'Intermediate', total: 18, capacity: 20, status: 'Ideal' }
+  { name: 'Kelas Pemula', total: 14, capacity: 15, status: 'Hampir Penuh' },
+  { name: 'Kelas Menengah', total: 15, capacity: 15, status: 'Penuh' },
+  { name: 'Kelas Lanjut', total: 11, capacity: 15, status: 'Tersedia' },
 ];
 
 function DashboardPage() {
@@ -64,7 +65,7 @@ function DashboardPage() {
 
         <div className="panel">
           <div className="panel-head">
-            <h2>Performa</h2>
+            <h2>Performa Bulanan</h2>
             <span className="badge neutral">Data demo</span>
           </div>
           <div className="chart-bars" aria-label="Grafik demo performa">

@@ -15,8 +15,8 @@ function Topbar({ userName = 'Admin SPK', isMobileMenuOpen, onMenuToggle }) {
           ☰
         </button>
         <div>
-          <p className="eyebrow">Dashboard</p>
-          <h2>English Class Placement</h2>
+          <p className="eyebrow">Life Course</p>
+          <h2>English Learning Center</h2>
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -18,98 +18,57 @@ import {
   Target,
   Users,
   X,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 
 // Data dummy program / kelas Bahasa Inggris.
 // Catatan: ini data demonstrasi untuk landing page, bukan data produksi.
 const programs = [
   {
-    id: 'beginner',
-    name: 'Beginner A1',
+    id: 'pemula',
+    name: 'Kelas Pemula',
     level: 'Pemula',
-    duration: '12 minggu',
+    duration: '1 bulan',
     format: 'Online / Offline',
-    price: 'Rp 850.000',
+    price: 'Rp 50.000 / bulan',
     schedule: '2x / minggu',
-    seats: 25,
+    seats: 15,
     badge: 'Populer',
-    description: 'Fondasi pertama untuk pelajar yang baru mengenal Bahasa Inggris.',
+    description: 'Cocok untuk kamu yang baru mulai belajar Bahasa Inggris dari nol.',
     features: ['Grammar dasar', 'Kosakata sehari-hari', 'Pengucapan (pronunciation)', 'Listening dasar'],
   },
   {
-    id: 'elementary',
-    name: 'Elementary A2',
-    level: 'Dasar',
-    duration: '12 minggu',
-    format: 'Online / Offline',
-    price: 'Rp 950.000',
-    schedule: '2x / minggu',
-    seats: 22,
-    badge: '',
-    description: 'Penguatan struktur kalimat dan komunikasi sederhana.',
-    features: ['Tenses dasar', 'Reading pendek', 'Speaking percakapan', 'Writing sederhana'],
-  },
-  {
-    id: 'intermediate',
-    name: 'Intermediate B1',
+    id: 'menengah',
+    name: 'Kelas Menengah',
     level: 'Menengah',
-    duration: '14 minggu',
+    duration: '1 bulan',
     format: 'Online / Offline',
-    price: 'Rp 1.100.000',
-    schedule: '3x / minggu',
-    seats: 20,
-    badge: 'Populer',
-    description: 'Komunikasi aktif untuk situasi sehari-hari dan akademik.',
-    features: ['Grammar lanjutan', 'Discussion & debate', 'Listening advanced', 'Essay writing'],
-  },
-  {
-    id: 'advanced',
-    name: 'Advanced B2',
-    level: 'Tinggi',
-    duration: '14 minggu',
-    format: 'Offline',
-    price: 'Rp 1.250.000',
-    schedule: '3x / minggu',
-    seats: 18,
-    badge: '',
-    description: 'Menguasai Bahasa Inggris untuk kebutuhan profesional dan akademik.',
-    features: ['Academic writing', 'Public speaking', 'IELTS / TOEFL prep', 'Business English'],
-  },
-  {
-    id: 'conversation',
-    name: 'Conversation Class',
-    level: 'Semua Level',
-    duration: '8 minggu',
-    format: 'Online',
-    price: 'Rp 700.000',
-    schedule: '1x / minggu',
+    price: 'Rp 60.000 / bulan',
+    schedule: '2x / minggu',
     seats: 15,
     badge: '',
-    description: 'Fokus percakapan langsung bersama native speaker.',
-    features: ['Native speaker', 'Role play', 'Topic discussion', 'Pronunciation clinic'],
+    description: 'Untuk kamu yang sudah mengenal dasar dan ingin berkomunikasi lebih lancar.',
+    features: ['Tenses lanjutan', 'Reading & writing', 'Speaking percakapan', 'Listening aktif'],
   },
   {
-    id: 'business',
-    name: 'Business English',
-    level: 'Menengah+',
-    duration: '10 minggu',
-    format: 'Offline / Corporate',
-    price: 'Rp 1.500.000',
-    schedule: '2x / minggu',
-    seats: 16,
-    badge: 'Korporat',
-    description: 'Bahasa Inggris profesional untuk dunia kerja dan karier.',
-    features: ['Email & report', 'Meeting & negosiasi', 'Presentasi', 'Networking'],
+    id: 'lanjut',
+    name: 'Kelas Lanjut',
+    level: 'Lanjut',
+    duration: '1 bulan',
+    format: 'Online / Offline',
+    price: 'Rp 60.000 / bulan',
+    schedule: '3x / minggu',
+    seats: 15,
+    badge: '',
+    description: 'Tingkatkan kemampuan ke level profesional dan akademik.',
+    features: ['Academic writing', 'Public speaking', 'Discussion & debate', 'IELTS / TOEFL prep'],
   },
 ];
 
 const stats = [
-  { label: 'Siswa aktif', value: '1.200+' },
-  { label: 'Program kelas', value: '6' },
-  { label: 'Pengajar bersertifikat', value: '18' },
-  { label: 'Tahun pengalaman', value: '8' },
+  { label: 'Siswa aktif', value: '40' },
+  { label: 'Program kelas', value: '3' },
+  { label: 'Pengajar bersertifikat', value: '2' },
+  { label: 'Tahun pengalaman', value: '12' },
 ];
 
 const features = [
@@ -117,14 +76,14 @@ const features = [
   { icon: GraduationCap, title: 'Pengajar Bersertifikat', text: 'Diajar langsung oleh instruktur berpengalaman dan tersertifikasi TEFL / TESOL.' },
   { icon: Calendar, title: 'Jadwal Fleksibel', text: 'Pilihan kelas online dan offline dengan jadwal yang dapat disesuaikan.' },
   { icon: Award, title: 'Sertifikat Resmi', text: 'Dapatkan sertifikat resmi setelah menyelesaikan setiap program pembelajaran.' },
-  { icon: Users, title: 'Kelas Kecil', text: 'Maksimal 25 siswa per kelas agar pembelajaran tetap fokus dan personal.' },
+  { icon: Users, title: 'Kelas Kecil', text: 'Maksimal 15 siswa per kelas agar pembelajaran tetap fokus dan personal.' },
   { icon: HeartHandshake, title: 'Pendampingan Personal', text: 'Konsultan akademik mendampingi progres belajar dari awal hingga lulus.' },
 ];
 
 const steps = [
-  { no: '01', title: 'Tes Penempatan', text: 'Ikuti tes diagnostik yang menilai Grammar, Vocabulary, Reading, Listening, dan Speaking.' },
-  { no: '02', title: 'Penilaian SAW', text: 'Sistem menghitung nilai dengan metode SAW berdasarkan kriteria dan bobot yang ditentukan.' },
-  { no: '03', title: 'Rekomendasi Kelas', text: 'Dapatkan rekomendasi kelas yang paling cocok dengan profil kemampuanmu.' },
+  { no: '01', title: 'Bingung mulai dari mana?', text: 'Wajar! Banyak calon siswa tidak tahu harus masuk kelas Pemula, Menengah, atau Lanjut. Jangan tebak-tebakan — biarkan sistem yang menentukan.' },
+  { no: '02', title: 'Ikuti Tes Singkat', text: 'Jawab serangkaian soal Grammar, Vocabulary, Reading, Listening, dan Speaking. Hanya butuh beberapa menit, tanpa perlu persiapan khusus.' },
+  { no: '03', title: 'Dapatkan Rekomendasi Kelas', text: 'Sistem kami menghitung hasil tesmu secara otomatis dan merekomendasikan kelas yang paling sesuai dengan kemampuanmu saat ini.' },
 ];
 
 const testimonials = [
@@ -142,62 +101,13 @@ const navLinks = [
   { label: 'Kontak', href: '#kontak' },
 ];
 
-const bannerSlides = [
-  {
-    id: 1,
-    mainTitle: 'KURSUS',
-    highlightTitle: 'BAHASA INGGRIS',
-    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
-    subtitle: 'Metode Seru • Kelas Interaktif • Untuk Semua Usia',
-    buttonText: 'Daftar Sekarang!',
-    bgColor: '#0F3B6B',
-  },
-  {
-    id: 2,
-    mainTitle: 'KURSUS',
-    highlightTitle: 'BAHASA INGGRIS',
-    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
-    subtitle: 'Native Speaker • Materi Praktis • Sertifikat Resmi',
-    buttonText: 'Daftar Sekarang!',
-    bgColor: '#0F3B6B',
-  },
-  {
-    id: 3,
-    mainTitle: 'KURSUS',
-    highlightTitle: 'BAHASA INGGRIS',
-    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
-    subtitle: 'Sistem SAW • Penempatan Akurat • Hasil Terbukti',
-    buttonText: 'Daftar Sekarang!',
-    bgColor: '#0F3B6B',
-  },
-  {
-    id: 4,
-    mainTitle: 'KURSUS',
-    highlightTitle: 'BAHASA INGGRIS',
-    description: 'Bisa Cuap-Cuap Inggris Lancar & Percaya Diri!',
-    subtitle: 'Fleksibel • Terjangkau • Bersertifikat Internasional',
-    buttonText: 'Daftar Sekarang!',
-    bgColor: '#0F3B6B',
-  },
-];
+import bannerImg from '../assets/Gemini_Generated_Image_rj1hxorj1hxorj1h-1.jpg';
+import logoImg from '../assets/LOGO BARU LC 2_NrCv.jpg';
 
 function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
-
-  // Auto-play slider
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const goToSlide = (index) => setCurrentSlide(index);
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
-  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + bannerSlides.length) % bannerSlides.length);
 
   return (
     <div className="landing-page">
@@ -205,11 +115,7 @@ function LandingPage() {
       <header className="landing-header">
         <div className="landing-header-inner">
           <a href="#beranda" className="landing-brand" onClick={closeMobileMenu}>
-            <span className="landing-brand-mark">LC</span>
-            <span className="landing-brand-text">
-              <strong>Life Course</strong>
-              <small>English Learning Center</small>
-            </span>
+            <img src={logoImg} alt="Life Course Logo" className="landing-brand-logo" />
           </a>
 
           <nav className="landing-nav" aria-label="Navigasi landing page">
@@ -220,7 +126,6 @@ function LandingPage() {
 
           <div className="landing-header-actions">
             <Link to="/login" className="landing-login-link">Masuk</Link>
-            <Link to="/login" className="primary-button landing-cta-button">Coba Demo SPK</Link>
             <button
               type="button"
               className="landing-menu-toggle"
@@ -238,126 +143,50 @@ function LandingPage() {
             {navLinks.map((link) => (
               <a key={link.href} href={link.href} onClick={closeMobileMenu}>{link.label}</a>
             ))}
-            <Link to="/login" onClick={closeMobileMenu} className="primary-button landing-cta-button">Coba Demo SPK</Link>
           </div>
         ) : null}
       </header>
 
       <main>
-        {/* ===== Banner Slider ===== */}
-        <section className="landing-banner-slider" aria-label="Banner promosi">
-          <div className="slider-track">
-            {bannerSlides.map((slide, index) => (
-              <div
-                key={slide.id}
-                className={`slider-slide ${index === currentSlide ? 'active' : ''}`}
-                style={{ backgroundColor: slide.bgColor }}
-              >
-                <div className="slider-background-shape slider-shape-1" />
-                <div className="slider-background-shape slider-shape-2" />
-                
-                <div className="slider-content">
-                  <div className="slider-text-section">
-                    <p className="slider-main-title">{slide.mainTitle}</p>
-                    <h2 className="slider-highlight-title">{slide.highlightTitle}</h2>
-                    <p className="slider-description">{slide.description}</p>
-                    <p className="slider-subtitle">{slide.subtitle}</p>
-                    <Link to="/login" className="slider-cta-button">{slide.buttonText}</Link>
-                  </div>
-                  
-                  <div className="slider-illustration">
-                    <div className="slider-illustration-placeholder">
-                      <div className="illustration-element element-1">👥</div>
-                      <div className="illustration-element element-2">🌍</div>
-                      <div className="illustration-element element-3">📖</div>
-                      <div className="illustration-element element-4">🗣️</div>
-                      <div className="illustration-element element-5">😊</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Navigation Buttons */}
-          <button
-            type="button"
-            className="slider-nav-btn slider-nav-prev"
-            onClick={prevSlide}
-            aria-label="Slide sebelumnya"
-          >
-            <ChevronLeft size={24} />
-          </button>
-          <button
-            type="button"
-            className="slider-nav-btn slider-nav-next"
-            onClick={nextSlide}
-            aria-label="Slide berikutnya"
-          >
-            <ChevronRight size={24} />
-          </button>
-
-          {/* Dots Indicator */}
-          <div className="slider-dots">
-            {bannerSlides.map((slide, index) => (
-              <button
-                key={slide.id}
-                type="button"
-                className={`slider-dot ${index === currentSlide ? 'active' : ''}`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Ke slide ${index + 1}`}
-                aria-current={index === currentSlide}
-              />
-            ))}
-          </div>
+        {/* ===== Banner ===== */}
+        <section className="landing-banner-static" aria-label="Banner promosi">
+          <img
+            src={bannerImg}
+            alt="Kursus Bahasa Inggris — Bisa Cuap-Cuap Inggris Lancar & Percaya Diri"
+            className="landing-banner-static-img"
+          />
         </section>
 
         {/* ===== Hero ===== */}
-        <section id="beranda" className="landing-hero">
-          <div className="landing-hero-inner">
-            <div className="landing-hero-copy">
-              <span className="landing-pill"><Sparkles size={14} /> Kursus Bahasa Inggris Terpercaya</span>
-              <h1>
-                Temukan kelas Bahasa Inggris<br />
-                yang paling <span className="landing-accent">pas untukmu</span>
-              </h1>
-              <p className="muted-text">
-                Life Course membantu kamu menemukan kelas yang tepat lewat sistem rekomendasi
-                berbasis SAW, sehingga pembelajaran lebih efektif dan sesuai kemampuan.
-              </p>
-              <div className="landing-hero-actions">
-                <Link to="/login" className="primary-button landing-cta-button large">
-                  Mulai Coba Demo SPK
-                </Link>
-                <a href="#program" className="secondary-button landing-cta-button large">Lihat Program</a>
-              </div>
-              <ul className="landing-hero-points">
-                <li><CheckCircle2 size={18} /> Penempatan kelas berbasis SAW</li>
-                <li><CheckCircle2 size={18} /> Pengajar bersertifikat</li>
-                <li><CheckCircle2 size={18} /> Sertifikat resmi</li>
-              </ul>
+        <section id="beranda" className="landing-hero landing-hero-promo">
+          <div className="landing-hero-promo-inner">
+            <span className="landing-pill"><Sparkles size={14} /> Kursus Bahasa Inggris Terpercaya</span>
+            <h1>
+              Raih Kemampuan Bahasa Inggris<br />
+              Impianmu Bersama <span className="landing-accent">Life Course</span>
+            </h1>
+            <p className="landing-hero-promo-desc">
+              Life Course hadir untuk membantu kamu berbicara, menulis, dan memahami
+              Bahasa Inggris dengan percaya diri. Dengan metode pembelajaran interaktif,
+              pengajar bersertifikat TEFL/TESOL, dan sistem penempatan kelas berbasis SAW,
+              kami memastikan kamu belajar di level yang paling tepat — bukan terlalu mudah,
+              bukan terlalu sulit.
+            </p>
+            <p className="landing-hero-promo-tagline">
+              <strong>Mulai dari nol atau tingkatkan kemampuanmu — Life Course siap menemanimu.</strong>
+            </p>
+            <div className="landing-hero-actions">
+              <Link to="/tes-penempatan" className="primary-button landing-cta-button large">
+                🎯 Coba Tes Penempatan
+              </Link>
+              <a href="#program" className="secondary-button landing-cta-button large">Lihat Program</a>
             </div>
-
-            <div className="landing-hero-card" aria-hidden="true">
-              <div className="landing-hero-card-head">
-                <span className="landing-pill small">Rekomendasi SAW</span>
-                <strong>Profil Siswa</strong>
-              </div>
-              <ul className="landing-hero-scores">
-                <li><span>Grammar</span><div className="landing-bar"><span style={{ width: '88%' }} /></div><strong>88</strong></li>
-                <li><span>Vocabulary</span><div className="landing-bar"><span style={{ width: '90%' }} /></div><strong>90</strong></li>
-                <li><span>Reading</span><div className="landing-bar"><span style={{ width: '85%' }} /></div><strong>85</strong></li>
-                <li><span>Listening</span><div className="landing-bar"><span style={{ width: '78%' }} /></div><strong>78</strong></li>
-                <li><span>Speaking</span><div className="landing-bar"><span style={{ width: '86%' }} /></div><strong>86</strong></li>
-              </ul>
-              <div className="landing-hero-result">
-                <CheckCircle2 size={18} />
-                <div>
-                  <small>Rekomendasi kelas</small>
-                  <strong>Intermediate B1</strong>
-                </div>
-              </div>
-            </div>
+            <ul className="landing-hero-points">
+              <li><CheckCircle2 size={18} /> Kelas Online &amp; Offline tersedia</li>
+              <li><CheckCircle2 size={18} /> Pengajar bersertifikat TEFL/TESOL</li>
+              <li><CheckCircle2 size={18} /> Sertifikat resmi setelah lulus</li>
+              <li><CheckCircle2 size={18} /> Jadwal fleksibel sesuai kesibukanmu</li>
+            </ul>
           </div>
         </section>
 
@@ -416,7 +245,12 @@ function LandingPage() {
                       <small>Investasi / program</small>
                       <strong>{program.price}</strong>
                     </div>
-                    <Link to="/login" className="secondary-button landing-cta-button">Daftar</Link>
+                    <a
+                      href={`https://wa.me/6285920059191?text=${encodeURIComponent('Halo, saya ingin mendaftar kursus Bahasa Inggris ' + program.name + ' di Life Course.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="secondary-button landing-cta-button"
+                    >Daftar</a>
                   </div>
                 </article>
               ))}
@@ -428,11 +262,11 @@ function LandingPage() {
         <section id="cara-pemilihan" className="landing-section alt">
           <div className="landing-container">
             <div className="landing-section-head">
-              <p className="eyebrow">Cara Kerja</p>
-              <h2>Bagaimana sistem menentukan kelas terbaik untukmu</h2>
+              <p className="eyebrow">Masih Bingung Pilih Kelas?</p>
+              <h2>Tidak perlu khawatir — kami bantu tentukan kelasmu</h2>
               <p className="muted-text">
-                Life Course memanfaatkan metode Simple Additive Weighting (SAW) untuk
-                menempatkan setiap siswa di kelas yang paling sesuai.
+                Cukup ikuti tes singkat dan sistem Life Course akan merekomendasikan
+                kelas yang paling tepat sesuai kemampuanmu. Gratis, cepat, dan akurat.
               </p>
             </div>
 
@@ -447,7 +281,7 @@ function LandingPage() {
             </div>
 
             <div className="landing-steps-cta">
-              <Link to="/login" className="primary-button landing-cta-button large">Coba Demo Penempatan Kelas</Link>
+              <Link to="/tes-penempatan" className="primary-button landing-cta-button large">🎯 Coba Tes Penempatan Kelas</Link>
             </div>
           </div>
         </section>
@@ -513,14 +347,14 @@ function LandingPage() {
         <section className="landing-cta-section">
           <div className="landing-container landing-cta-box">
             <div>
-              <p className="eyebrow">Mulai Sekarang</p>
-              <h2>Tentukan kelas Bahasa Inggris terbaik untukmu</h2>
+              <p className="eyebrow">Yuk, Mulai Sekarang!</p>
+              <h2>Tidak tahu harus mulai dari kelas mana?</h2>
               <p className="muted-text">
-                Coba demo sistem rekomendasi kelas berbasis SAW dan temukan program yang
-                paling cocok dengan kemampuanmu.
+                Ikuti tes penempatan singkat kami dan temukan kelas yang paling
+                sesuai dengan kemampuan Bahasa Inggrismu sekarang juga.
               </p>
             </div>
-            <Link to="/login" className="primary-button landing-cta-button large">Masuk ke Sistem SPK</Link>
+            <Link to="/tes-penempatan" className="primary-button landing-cta-button large">🎯 Coba Tes Sekarang</Link>
           </div>
         </section>
       </main>
@@ -530,11 +364,7 @@ function LandingPage() {
         <div className="landing-container landing-footer-grid">
           <div className="landing-footer-brand">
             <a href="#beranda" className="landing-brand">
-              <span className="landing-brand-mark">LC</span>
-              <span className="landing-brand-text">
-                <strong>Life Course</strong>
-                <small>English Learning Center</small>
-              </span>
+              <img src={logoImg} alt="Life Course Logo" className="landing-brand-logo" />
             </a>
             <p className="muted-text">
               Kursus Bahasa Inggris dengan sistem rekomendasi penempatan kelas berbasis SAW.
@@ -563,9 +393,9 @@ function LandingPage() {
           <div className="landing-footer-col">
             <h4>Kontak</h4>
             <ul className="landing-footer-contact">
-              <li><MapPin size={16} /> Jl. Pendidikan No. 12, Jakarta</li>
-              <li><Phone size={16} /> (021) 5550-1234</li>
-              <li><Mail size={16} /> halo@lifecourse.id</li>
+              <li><MapPin size={16} /> Kp. Tamansari Rt. 02/15, Ds. Tamansari, Kec. Tamansari, Kabupaten Bogor, Jawa Barat 16610</li>
+              <li><Phone size={16} /> 0859-2005-9191</li>
+              <li><Mail size={16} /> lpklifecourse@gmail.com</li>
             </ul>
             <Link to="/login" className="secondary-button landing-cta-button">Masuk Sistem</Link>
           </div>
@@ -573,8 +403,7 @@ function LandingPage() {
 
         <div className="landing-footer-bottom">
           <div className="landing-container">
-            <small>© 2026 Life Course — English Learning Center. Data yang ditampilkan merupakan data demonstrasi.</small>
-            <small className="muted-text">Demo SPK Penempatan Kelas Bahasa Inggris</small>
+            <small>© 2026 Life Course — English Learning Center.</small>
           </div>
         </div>
       </footer>

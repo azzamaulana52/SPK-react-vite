@@ -3,14 +3,15 @@ import {
   BookOpen,
   BriefcaseBusiness,
   FileText,
-  Globe,
   LayoutDashboard,
   LogOut,
   SlidersHorizontal,
   UserCircle2,
   Users,
 } from 'lucide-react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+
+import logoImg from '../assets/LOGO BARU LC 2_NrCv.jpg';
 
 const navItems = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
@@ -36,18 +37,14 @@ function Sidebar({ onLogout, onNavigate }) {
   return (
     <aside className="sidebar">
       <div className="brand-box">
-        <div className="brand-mark">E</div>
+        <img src={logoImg} alt="Life Course Logo" className="sidebar-brand-logo" />
         <div>
-          <p className="eyebrow">SPK</p>
-          <h1>English Class</h1>
+          <p className="eyebrow">LPK</p>
+          <h1>Life Course</h1>
         </div>
       </div>
 
       <nav id="main-navigation" className="sidebar-nav" aria-label="Main navigation">
-        <Link to="/landing" className="nav-item landing-link" onClick={onNavigate}>
-          <Globe size={18} />
-          <span>Landing Page</span>
-        </Link>
         {navItems.map(({ label, to, icon: Icon }) => (
           <NavLink
             key={to}
