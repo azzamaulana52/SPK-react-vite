@@ -4,6 +4,7 @@ import {
   BriefcaseBusiness,
   FileText,
   LayoutDashboard,
+  LineChart,
   LogOut,
   SlidersHorizontal,
   UserCircle2,
@@ -21,6 +22,7 @@ const navItems = [
   { label: 'Input Nilai Tes', to: '/scores', icon: BriefcaseBusiness },
   { label: 'Perhitungan SAW', to: '/saw', icon: BarChart3 },
   { label: 'Hasil Rekomendasi', to: '/recommendations', icon: FileText },
+  { label: 'Analisis Data SPK', to: '/analisis', icon: LineChart },
   { label: 'Laporan', to: '/reports', icon: FileText },
   { label: 'Profil Pengguna', to: '/profile', icon: UserCircle2 },
 ];

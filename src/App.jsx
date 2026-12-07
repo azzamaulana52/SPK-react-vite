@@ -12,6 +12,7 @@ import SawPage from './pages/SawPage';
 import RecommendationsPage from './pages/RecommendationsPage';
 import ReportsPage from './pages/ReportsPage';
 import ProfilePage from './pages/ProfilePage';
+import AnalisisPage from './pages/AnalisisPage';
 import PlacementTestPage from './pages/PlacementTestPage';
 import { initialDemoCriteria, initialDemoScores, initialDemoStudents } from './lib/demoData';
 
@@ -49,7 +50,8 @@ function App() {
               <Route path="criteria" element={<CriteriaPage criteria={criteria} setCriteria={setCriteria} />} />
               <Route path="scores" element={<ScoresPage students={students} criteria={criteria} scores={scores} setScores={setScores} />} />
               <Route path="saw" element={<SawPage students={students} criteria={criteria} scores={scores} />} />
-              <Route path="recommendations" element={<RecommendationsPage />} />
+              <Route path="recommendations" element={<RecommendationsPage students={students} criteria={criteria} scores={scores} />} />
+              <Route path="analisis" element={<AnalisisPage students={students} criteria={criteria} scores={scores} />} />
               <Route path="reports" element={<ReportsPage />} />
               <Route path="profile" element={<ProfilePage user={DEMO_USER} />} />
               <Route path="landing" element={<LandingPage />} />

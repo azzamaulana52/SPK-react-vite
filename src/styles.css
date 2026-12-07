@@ -3007,3 +3007,206 @@ input {
   margin-bottom: 16px;
   font-size: 0.95rem;
 }
+
+/* ── Status select (Recommendations) ── */
+.status-select {
+  padding: 4px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: #334155;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+}
+
+.status-select:focus {
+  border-color: #3b82f6;
+}
+
+/* =====================================================
+   ANALISIS PAGE — Charts & Visualisasi
+   ===================================================== */
+
+/* ── Horizontal Bar ── */
+.analisis-hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.analisis-hbar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.analisis-hbar-label {
+  width: 140px;
+  font-size: 0.82rem;
+  color: #334155;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.analisis-hbar-track {
+  flex: 1;
+  height: 12px;
+  background: #f1f5f9;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.analisis-hbar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.6s ease;
+  min-width: 2px;
+}
+
+.analisis-hbar-val {
+  width: 48px;
+  text-align: right;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ── Vertical Bar ── */
+.analisis-vbar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 180px;
+  padding: 8px 0 0;
+}
+
+.analisis-vbar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+.analisis-vbar-top-val {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.analisis-vbar-track {
+  flex: 1;
+  width: 100%;
+  background: #f1f5f9;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.analisis-vbar-fill {
+  width: 100%;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.6s ease;
+  min-height: 2px;
+}
+
+.analisis-vbar-name {
+  font-size: 0.7rem;
+  color: #64748b;
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+/* ── Donut Chart ── */
+.analisis-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+
+.analisis-donut {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  mask: radial-gradient(circle at center, transparent 55px, black 55px);
+  -webkit-mask: radial-gradient(circle at center, transparent 55px, black 55px);
+}
+
+.analisis-donut-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.analisis-donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.analisis-donut-legend strong {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.analisis-legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ── Radar Chart ── */
+.analisis-radar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.analisis-radar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 200px;
+  max-width: 260px;
+}
+
+.analisis-radar-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.analisis-radar-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .analisis-hbar-label { width: 100px; }
+  .analisis-donut-wrap { flex-direction: column; align-items: flex-start; }
+  .analisis-radar-wrap { max-width: 100%; }
+}
